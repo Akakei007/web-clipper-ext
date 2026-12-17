@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Настройки Web Clipper</title>
+  <script type="module" src="options.js"></script>
+  <style>
+    body { max-width: 520px; margin: 40px auto; padding: 0 18px; color: #202124; font: 15px/1.5 Arial, sans-serif; }
+    h1 { font-size: 24px; } form { display: grid; gap: 18px; }
+    label { display: grid; gap: 7px; } input[type="number"] { width: 100px; padding: 8px; }
+    input[type="color"] { width: 65px; height: 38px; } .check { display: flex; align-items: center; gap: 9px; }
+    button { width: fit-content; padding: 9px 16px; border: 0; border-radius: 7px; color: white; background: #2563eb; cursor: pointer; }
+    #status { color: #16803c; }
+  </style>
+</head>
+<body>
+  <h1>Настройки Web Clipper</h1>
+  <form id="settings-form">
+    <label>Цвет фона бейджа
+      <input id="badge-color" type="color" value="#1f1f1f">
+    </label>
+    <label>Максимальное количество записей (10–200)
+      <input id="max-items" type="number" min="10" max="200" value="50" required>
+    </label>
+    <label class="check">
+      <input id="auto-read" type="checkbox" checked>
+      Автоматически отмечать запись прочитанной при переходе по ссылке
+    </label>
+    <button type="submit">Сохранить настройки</button>
+    <p id="status" role="status"></p>
+  </form>
+</body>
+</html>
